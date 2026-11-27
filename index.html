@@ -1,0 +1,1687 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Sari Sara | Toko Makanan</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
+        body {
+            background: #f8f5ef;
+            color: #333;
+        }
+
+        /* =========================
+           NAVBAR
+        ========================= */
+
+        nav {
+            background: #7b3f00;
+            color: white;
+            padding: 18px 7%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .logo {
+            font-size: 25px;
+            font-weight: bold;
+        }
+
+        .logo span {
+            color: #ffd27d;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin-left: 22px;
+            font-size: 15px;
+        }
+
+        nav a:hover {
+            color: #ffd27d;
+        }
+
+        /* =========================
+           HERO
+        ========================= */
+
+        .hero {
+            min-height: 450px;
+
+            display: flex;
+            justify-content: center;
+            align-items: center;
+
+            text-align: center;
+
+            padding: 50px 20px;
+
+            background:
+                linear-gradient(
+                    rgba(55, 25, 5, 0.65),
+                    rgba(55, 25, 5, 0.65)
+                ),
+                url("https://i.pinimg.com/1200x/d3/7b/f1/d37bf17c96e03b533f0f4b1c9b130011.jpg");
+
+            background-size: cover;
+            background-position: center;
+
+            color: white;
+        }
+
+        .hero-content {
+            max-width: 750px;
+        }
+
+        .hero h1 {
+            font-size: 55px;
+            margin-bottom: 15px;
+        }
+
+        .hero h1 span {
+            color: #ffd27d;
+        }
+
+        .hero p {
+            font-size: 18px;
+            line-height: 1.6;
+            margin-bottom: 28px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 13px 28px;
+            background: #d88b27;
+            color: white;
+            text-decoration: none;
+            border-radius: 30px;
+            font-weight: bold;
+        }
+
+        .btn:hover {
+            background: #b96f16;
+        }
+
+        /* =========================
+           SECTION
+        ========================= */
+
+        section {
+            padding: 60px 7%;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .section-title h2 {
+            color: #7b3f00;
+            font-size: 32px;
+            margin-bottom: 8px;
+        }
+
+        .section-title p {
+            color: #777;
+        }
+
+        /* =========================
+           SEARCH
+        ========================= */
+
+        .search-box {
+            max-width: 600px;
+            margin: 0 auto 25px;
+        }
+
+        .search-box input {
+            width: 100%;
+            padding: 15px 20px;
+            border: 1px solid #ddd;
+            border-radius: 30px;
+            outline: none;
+            font-size: 15px;
+        }
+
+        .search-box input:focus {
+            border-color: #7b3f00;
+        }
+
+        /* =========================
+           FILTER
+        ========================= */
+
+        .filter {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 35px;
+        }
+
+        .filter button {
+            border: none;
+            padding: 10px 18px;
+            border-radius: 25px;
+            background: #ead9c5;
+            color: #6d3500;
+            cursor: pointer;
+        }
+
+        .filter button:hover,
+        .filter button.active {
+            background: #7b3f00;
+            color: white;
+        }
+
+        /* =========================
+           PRODUCT
+        ========================= */
+
+        .products {
+            display: grid;
+            grid-template-columns:
+                repeat(auto-fit, minmax(230px, 1fr));
+
+            gap: 25px;
+        }
+
+        .card {
+            background: white;
+            border-radius: 16px;
+            overflow: hidden;
+
+            box-shadow:
+                0 5px 20px rgba(0, 0, 0, 0.08);
+
+            transition: 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-6px);
+
+            box-shadow:
+                0 10px 30px rgba(0, 0, 0, 0.15);
+        }
+
+        .card img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            display: block;
+        }
+
+        .card-content {
+            padding: 18px;
+        }
+
+        .category {
+            display: inline-block;
+
+            background: #f3e2cf;
+            color: #7b3f00;
+
+            padding: 5px 9px;
+
+            border-radius: 15px;
+
+            font-size: 11px;
+
+            margin-bottom: 10px;
+        }
+
+        .card h3 {
+            color: #4d2600;
+            font-size: 19px;
+            margin-bottom: 8px;
+        }
+
+        .description {
+            color: #777;
+            font-size: 13px;
+            line-height: 1.5;
+            min-height: 60px;
+        }
+
+        .price {
+            color: #c56800;
+            font-size: 19px;
+            font-weight: bold;
+            margin-top: 12px;
+        }
+
+        .stock {
+            color: #666;
+            font-size: 12px;
+            margin: 6px 0 13px;
+        }
+
+        .stock.habis {
+            color: red;
+            font-weight: bold;
+        }
+
+        .order-btn {
+            width: 100%;
+            border: none;
+            background: #7b3f00;
+            color: white;
+
+            padding: 11px;
+
+            border-radius: 8px;
+
+            cursor: pointer;
+
+            font-weight: bold;
+        }
+
+        .order-btn:hover {
+            background: #5d2e00;
+        }
+
+        .order-btn:disabled {
+            background: #aaa;
+            cursor: not-allowed;
+        }
+
+        /* =========================
+           CART BUTTON
+        ========================= */
+
+        .cart {
+            position: fixed;
+
+            right: 22px;
+            bottom: 22px;
+
+            width: 62px;
+            height: 62px;
+
+            border-radius: 50%;
+
+            background: #7b3f00;
+            color: white;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            font-size: 25px;
+
+            cursor: pointer;
+
+            box-shadow:
+                0 5px 20px rgba(0, 0, 0, 0.3);
+
+            z-index: 2000;
+        }
+
+        .cart-count {
+            position: absolute;
+
+            top: -5px;
+            right: -5px;
+
+            width: 23px;
+            height: 23px;
+
+            border-radius: 50%;
+
+            background: red;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        /* =========================
+           MODAL
+        ========================= */
+
+        .modal {
+            display: none;
+
+            position: fixed;
+
+            left: 0;
+            top: 0;
+
+            width: 100%;
+            height: 100%;
+
+            background: rgba(0, 0, 0, 0.6);
+
+            z-index: 3000;
+        }
+
+        .modal-content {
+            background: white;
+
+            width: 90%;
+            max-width: 520px;
+
+            margin: 6% auto;
+
+            padding: 25px;
+
+            border-radius: 15px;
+
+            max-height: 82vh;
+
+            overflow-y: auto;
+        }
+
+        .close {
+            float: right;
+
+            font-size: 30px;
+
+            cursor: pointer;
+
+            color: #555;
+        }
+
+        .close:hover {
+            color: red;
+        }
+
+        .cart-item {
+            display: flex;
+
+            justify-content: space-between;
+            align-items: center;
+
+            gap: 10px;
+
+            padding: 15px 0;
+
+            border-bottom: 1px solid #eee;
+        }
+
+        .cart-item h4 {
+            margin-bottom: 5px;
+            color: #4d2600;
+        }
+
+        .cart-item small {
+            color: #777;
+        }
+
+        .quantity {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .quantity button {
+            width: 27px;
+            height: 27px;
+
+            border: none;
+
+            background: #7b3f00;
+            color: white;
+
+            border-radius: 5px;
+
+            cursor: pointer;
+        }
+
+        .quantity button:hover {
+            background: #5d2e00;
+        }
+
+        .total {
+            margin-top: 20px;
+            padding-top: 15px;
+
+            border-top: 2px solid #eee;
+
+            display: flex;
+            justify-content: space-between;
+
+            font-size: 18px;
+            font-weight: bold;
+        }
+
+        .checkout {
+            width: 100%;
+
+            margin-top: 20px;
+
+            padding: 14px;
+
+            border: none;
+
+            border-radius: 8px;
+
+            background: #25d366;
+
+            color: white;
+
+            font-size: 15px;
+
+            font-weight: bold;
+
+            cursor: pointer;
+        }
+
+        .checkout:hover {
+            background: #1da851;
+        }
+
+        .empty {
+            text-align: center;
+            padding: 25px;
+            color: #777;
+        }
+
+        /* =========================
+           ABOUT
+        ========================= */
+
+        .about-box {
+            max-width: 850px;
+            margin: auto;
+
+            background: white;
+
+            padding: 30px;
+
+            border-radius: 15px;
+
+            text-align: center;
+
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.06);
+        }
+
+        .about-box p {
+            color: #666;
+            line-height: 1.8;
+        }
+
+        /* =========================
+           FOOTER
+        ========================= */
+
+        footer {
+            background: #3b200c;
+
+            color: white;
+
+            text-align: center;
+
+            padding: 30px 20px;
+        }
+
+        footer h3 {
+            color: #ffd27d;
+            margin-bottom: 8px;
+        }
+
+        footer p {
+            color: #ddd;
+            font-size: 13px;
+            margin-top: 5px;
+        }
+
+        /* =========================
+           RESPONSIVE
+        ========================= */
+
+        @media (max-width: 600px) {
+
+            nav {
+                padding: 15px 5%;
+            }
+
+            nav a {
+                display: none;
+            }
+
+            .hero {
+                min-height: 400px;
+            }
+
+            .hero h1 {
+                font-size: 40px;
+            }
+
+            .hero p {
+                font-size: 15px;
+            }
+
+            section {
+                padding: 45px 5%;
+            }
+
+            .products {
+                grid-template-columns: 1fr;
+            }
+
+            .modal-content {
+                margin: 15% auto;
+            }
+        }
+    </style>
+</head>
+
+
+<body>
+
+
+<!-- =========================
+     NAVBAR
+========================= -->
+
+<nav>
+
+    <div class="logo">
+        Sari <span>Sara</span>
+    </div>
+
+    <div>
+        <a href="#home">Home</a>
+        <a href="#menu">Menu</a>
+        <a href="#about">Tentang</a>
+    </div>
+
+</nav>
+
+
+<!-- =========================
+     HERO
+========================= -->
+
+<section class="hero" id="home">
+
+    <div class="hero-content">
+
+        <h1>
+            Sari <span>Sara</span>
+        </h1>
+
+        <p>
+            Nikmati berbagai pilihan makanan lezat,
+            praktis, dan cocok untuk menemani setiap suasana.
+        </p>
+
+        <a href="#menu" class="btn">
+            Lihat Menu
+        </a>
+
+    </div>
+
+</section>
+
+
+<!-- =========================
+     MENU
+========================= -->
+
+<section id="menu">
+
+    <div class="section-title">
+
+        <h2>
+            Menu Sari Sara
+        </h2>
+
+        <p>
+            Pilih makanan favoritmu
+        </p>
+
+    </div>
+
+
+    <!-- SEARCH -->
+
+    <div class="search-box">
+
+        <input
+            type="text"
+            id="search"
+            placeholder="🔍 Cari makanan..."
+            onkeyup="searchFood()"
+        >
+
+    </div>
+
+
+    <!-- FILTER -->
+
+    <div class="filter">
+
+        <button
+            class="active"
+            onclick="filterFood('Semua', this)">
+            Semua
+        </button>
+
+        <button
+            onclick="filterFood('Makanan Utama', this)">
+            Makanan Utama
+        </button>
+
+        <button
+            onclick="filterFood('Makanan', this)">
+            Makanan
+        </button>
+
+        <button
+            onclick="filterFood('Fast Food', this)">
+            Fast Food
+        </button>
+
+        <button
+            onclick="filterFood('Snack', this)">
+            Snack
+        </button>
+
+    </div>
+
+
+    <!-- PRODUCT LIST -->
+
+    <div
+        class="products"
+        id="productList">
+    </div>
+
+</section>
+
+
+<!-- =========================
+     TENTANG
+========================= -->
+
+<section id="about">
+
+    <div class="section-title">
+
+        <h2>
+            Tentang Sari Sara
+        </h2>
+
+    </div>
+
+    <div class="about-box">
+
+        <p>
+            Sari Sara menyediakan berbagai pilihan makanan
+            mulai dari makanan utama, makanan ringan,
+            hingga fast food dengan harga yang terjangkau.
+        </p>
+
+    </div>
+
+</section>
+
+
+<!-- =========================
+     FOOTER
+========================= -->
+
+<footer>
+
+    <h3>
+        Sari Sara
+    </h3>
+
+    <p>
+        © 2026 Sari Sara - Toko Makanan
+    </p>
+
+    <p>
+        Selamat menikmati makanan favoritmu ❤️
+    </p>
+
+</footer>
+
+
+<!-- =========================
+     CART BUTTON
+========================= -->
+
+<div
+    class="cart"
+    onclick="openCart()">
+
+    🛒
+
+    <div
+        class="cart-count"
+        id="cartCount">
+        0
+    </div>
+
+</div>
+
+
+<!-- =========================
+     CART MODAL
+========================= -->
+
+<div
+    class="modal"
+    id="cartModal">
+
+    <div class="modal-content">
+
+        <span
+            class="close"
+            onclick="closeCart()">
+            &times;
+        </span>
+
+        <h2>
+            Keranjang Belanja
+        </h2>
+
+        <br>
+
+        <div id="cartItems">
+        </div>
+
+        <div class="total">
+
+            <span>
+                Total
+            </span>
+
+            <span id="totalPrice">
+                Rp0
+            </span>
+
+        </div>
+
+        <button
+            class="checkout"
+            onclick="checkout()">
+            📱 Pesan Sekarang via WhatsApp
+        </button>
+
+    </div>
+
+</div>
+
+
+<!-- =========================
+     LOGIKA JAVASCRIPT
+========================= -->
+
+<script>
+
+
+/* =====================================================
+   KONFIGURASI GOOGLE APPS SCRIPT & WHATSAPP
+===================================================== */
+
+/*
+    Masukkan URL Google Apps Script Anda
+    yang berakhiran /exec.
+
+    Contoh:
+
+    const API_URL =
+    "https://script.google.com/macros/s/XXXXXXXX/exec";
+*/
+
+const API_URL =
+    "https://script.google.com/macros/s/AKfycbxgWuaW26X4ZkR2qn7g5KDqoO5nq8FdKkGfwotamL2yMe_vZq5zD3kDGsKQztiBMaub/exec";
+
+
+/*
+    Nomor WhatsApp Admin.
+
+    Format:
+    628xxxxxxxxxx
+
+    Jangan menggunakan tanda +
+*/
+
+const WA_ADMIN =
+    "6287864284069";
+
+
+
+/* =====================================================
+   DATA 20 PRODUK SARI SARA
+===================================================== */
+
+const products = [
+
+    {
+        id: 1,
+        nama: "Nasi Goreng",
+        kategori: "Makanan Utama",
+        harga: 15000,
+        stok: 20,
+        foto: "https://i.pinimg.com/1200x/d3/7b/f1/d37bf17c96e03b533f0f4b1c9b130011.jpg",
+        deskripsi: "Nasi yang digoreng dengan bumbu khas, telur, dan sayuran."
+    },
+
+    {
+        id: 2,
+        nama: "Mie Goreng",
+        kategori: "Makanan Utama",
+        harga: 13000,
+        stok: 18,
+        foto: "https://i.pinimg.com/736x/03/3b/4f/033b4f22eef614336ca806689396a284.jpg",
+        deskripsi: "Mie goreng dengan bumbu gurih, sayuran, dan telur."
+    },
+
+    {
+        id: 3,
+        nama: "Ayam Geprek",
+        kategori: "Makanan Utama",
+        harga: 18000,
+        stok: 15,
+        foto: "https://i.pinimg.com/1200x/a6/fb/29/a6fb29e53206b849ae18c5e5db939712.jpg",
+        deskripsi: "Ayam crispy dengan sambal pedas dan nasi putih."
+    },
+
+    {
+        id: 4,
+        nama: "Ayam Bakar",
+        kategori: "Makanan Utama",
+        harga: 20000,
+        stok: 12,
+        foto: "https://i.pinimg.com/736x/3e/97/4d/3e974d9b34bb395bbd9ac7af50a9ec41.jpg",
+        deskripsi: "Ayam yang dibakar dengan bumbu rempah dan kecap."
+    },
+
+    {
+        id: 5,
+        nama: "Ayam Penyet",
+        kategori: "Makanan Utama",
+        harga: 18000,
+        stok: 14,
+        foto: "https://i.pinimg.com/736x/46/e9/74/46e974a6fb86484c1bdae2bddbedcf41.jpg",
+        deskripsi: "Ayam goreng yang dipenyet dengan sambal dan lalapan."
+    },
+
+    {
+        id: 6,
+        nama: "Nasi Ayam",
+        kategori: "Makanan Utama",
+        harga: 17000,
+        stok: 16,
+        foto: "https://i.pinimg.com/736x/1f/fc/ed/1ffced583824325c50dffdfd05c5f65a.jpg",
+        deskripsi: "Nasi putih dengan lauk ayam dan sambal."
+    },
+
+    {
+        id: 7,
+        nama: "Seblak",
+        kategori: "Makanan",
+        harga: 12000,
+        stok: 20,
+        foto: "https://i.pinimg.com/1200x/27/bf/6e/27bf6e38a69ec4fc14d1dce5f43e81e0.jpg",
+        deskripsi: "Makanan bercita rasa gurih dan pedas dengan kerupuk dan berbagai isian."
+    },
+
+    {
+        id: 8,
+        nama: "Bakso",
+        kategori: "Makanan",
+        harga: 15000,
+        stok: 18,
+        foto: "https://i.pinimg.com/736x/97/5c/76/975c7680290a4fba1cc56cb919e1cfc1.jpg",
+        deskripsi: "Bakso daging dengan kuah gurih, mie, dan sayuran."
+    },
+
+    {
+        id: 9,
+        nama: "Soto Ayam",
+        kategori: "Makanan",
+        harga: 15000,
+        stok: 13,
+        foto: "https://i.pinimg.com/736x/d9/14/ee/d914eedf08d2a7c9e1463b155fd471b0.jpg",
+        deskripsi: "Soto ayam dengan kuah rempah, ayam suwir, dan pelengkap."
+    },
+
+    {
+        id: 10,
+        nama: "Rawon",
+        kategori: "Makanan",
+        harga: 20000,
+        stok: 10,
+        foto: "https://i.pinimg.com/736x/d3/10/7b/d3107bf52e4e0f91bfb9dbfdfa74af17.jpg",
+        deskripsi: "Sup daging dengan kuah khas berwarna hitam dan kaya rempah."
+    },
+
+    {
+        id: 11,
+        nama: "Sate Ayam",
+        kategori: "Makanan",
+        harga: 18000,
+        stok: 15,
+        foto: "https://i.pinimg.com/736x/bb/75/70/bb7570da6f43be495d4c7c0c23975700.jpg",
+        deskripsi: "Potongan ayam yang dibakar dan disajikan dengan bumbu kacang."
+    },
+
+    {
+        id: 12,
+        nama: "Gado-Gado",
+        kategori: "Makanan",
+        harga: 14000,
+        stok: 12,
+        foto: "https://i.pinimg.com/1200x/ff/40/11/ff40114219d73532a979105e2d30f257.jpg",
+        deskripsi: "Sayuran dan bahan pelengkap yang disiram dengan saus kacang."
+    },
+
+    {
+        id: 13,
+        nama: "Pecel",
+        kategori: "Makanan",
+        harga: 12000,
+        stok: 15,
+        foto: "https://i.pinimg.com/1200x/c6/fb/9c/c6fb9c3ead1a5fafa597cda0fa709dba.jpg",
+        deskripsi: "Sayuran rebus yang disajikan dengan sambal kacang khas."
+    },
+
+    {
+        id: 14,
+        nama: "Burger",
+        kategori: "Fast Food",
+        harga: 20000,
+        stok: 10,
+        foto: "https://i.pinimg.com/736x/12/19/2b/12192b9312b0e6f39b3c038638dff455.jpg",
+        deskripsi: "Roti dengan isian daging, sayuran, keju, dan saus."
+    },
+
+    {
+        id: 15,
+        nama: "Kentang Goreng",
+        kategori: "Snack",
+        harga: 10000,
+        stok: 20,
+        foto: "https://i.pinimg.com/1200x/6e/b7/cd/6eb7cdd8e7877757354f1898211e946e.jpg",
+        deskripsi: "Kentang yang digoreng hingga renyah dan gurih."
+    },
+
+    {
+        id: 16,
+        nama: "Pisang Goreng",
+        kategori: "Snack",
+        harga: 8000,
+        stok: 25,
+        foto: "https://i.pinimg.com/1200x/43/2c/3e/432c3e7ba1bb980af60d795103f6d09a.jpg",
+        deskripsi: "Pisang yang digoreng dengan lapisan tepung hingga renyah."
+    },
+
+    {
+        id: 17,
+        nama: "Roti Bakar",
+        kategori: "Snack",
+        harga: 12000,
+        stok: 15,
+        foto: "https://i.pinimg.com/736x/df/8e/90/df8e90dd1c96b8fa569fcc9856e64cef.jpg",
+        deskripsi: "Roti panggang dengan pilihan isian cokelat, keju, atau selai."
+    },
+
+    {
+        id: 18,
+        nama: "Dimsum",
+        kategori: "Snack",
+        harga: 15000,
+        stok: 14,
+        foto: "https://i.pinimg.com/736x/0e/0d/a5/0e0da52ce8779a550e541809ee287fa0.jpg",
+        deskripsi: "Kudapan kukus dengan isian ayam dan sayuran yang lembut."
+    },
+
+    {
+        id: 19,
+        nama: "Martabak Telur",
+        kategori: "Snack",
+        harga: 18000,
+        stok: 10,
+        foto: "https://i.pinimg.com/736x/ff/3a/ac/ff3aac970c0e6b85eaf2e7631685fbb4.jpg",
+        deskripsi: "Martabak gurih berisi telur, daging, dan daun bawang."
+    },
+
+    {
+        id: 20,
+        nama: "Pempek",
+        kategori: "Makanan",
+        harga: 15000,
+        stok: 16,
+        foto: "https://i.pinimg.com/736x/cb/ab/36/cbab3668111326924649e6214dae92e1.jpg",
+        deskripsi: "Olahan ikan dan tepung yang disajikan dengan kuah cuko khas."
+    }
+
+];
+
+
+
+/* =====================================================
+   CART
+===================================================== */
+
+let cart = [];
+
+let currentCategory = "Semua";
+
+
+
+/* =====================================================
+   FORMAT RUPIAH
+===================================================== */
+
+function rupiah(number) {
+
+    return "Rp" + number.toLocaleString("id-ID");
+
+}
+
+
+
+/* =====================================================
+   TAMPILKAN PRODUK
+===================================================== */
+
+function displayProducts(list) {
+
+    const productList =
+        document.getElementById("productList");
+
+    productList.innerHTML = "";
+
+
+    if (list.length === 0) {
+
+        productList.innerHTML = `
+
+            <div class="empty">
+
+                <h3>
+                    Produk tidak ditemukan
+                </h3>
+
+                <p>
+                    Coba cari makanan lainnya.
+                </p>
+
+            </div>
+
+        `;
+
+        return;
+    }
+
+
+    list.forEach(product => {
+
+        const card =
+            document.createElement("div");
+
+        card.className = "card";
+
+
+        const habis =
+            product.stok <= 0;
+
+
+        card.innerHTML = `
+
+            <img
+                src="${product.foto}"
+                alt="${product.nama}"
+                onerror="
+                    this.src='https://via.placeholder.com/500x350?text=Sari+Sara'
+                "
+            >
+
+            <div class="card-content">
+
+                <span class="category">
+                    ${product.kategori}
+                </span>
+
+                <h3>
+                    ${product.nama}
+                </h3>
+
+                <p class="description">
+                    ${product.deskripsi}
+                </p>
+
+                <div class="price">
+                    ${rupiah(product.harga)}
+                </div>
+
+                <div class="stock ${habis ? 'habis' : ''}">
+                    ${
+                        habis
+                        ? "Stok habis"
+                        : "Stok tersedia: " + product.stok
+                    }
+                </div>
+
+                <button
+                    class="order-btn"
+                    onclick="addToCart(${product.id})"
+                    ${habis ? "disabled" : ""}
+                >
+
+                    ${
+                        habis
+                        ? "Stok Habis"
+                        : "🛒 Tambah ke Keranjang"
+                    }
+
+                </button>
+
+            </div>
+        `;
+
+
+        productList.appendChild(card);
+
+    });
+
+}
+
+
+
+/* =====================================================
+   FILTER KATEGORI
+===================================================== */
+
+function filterFood(category, button) {
+
+    currentCategory =
+        category;
+
+
+    document
+        .querySelectorAll(".filter button")
+        .forEach(btn => {
+
+            btn.classList.remove("active");
+
+        });
+
+
+    button.classList.add("active");
+
+
+    applyFilter();
+
+}
+
+
+
+/* =====================================================
+   SEARCH
+===================================================== */
+
+function searchFood() {
+
+    applyFilter();
+
+}
+
+
+
+function applyFilter() {
+
+    const keyword =
+        document
+            .getElementById("search")
+            .value
+            .toLowerCase();
+
+
+    const result =
+        products.filter(product => {
+
+            const matchCategory =
+                currentCategory === "Semua" ||
+                product.kategori === currentCategory;
+
+
+            const matchSearch =
+                product.nama
+                    .toLowerCase()
+                    .includes(keyword);
+
+
+            return matchCategory && matchSearch;
+
+        });
+
+
+    displayProducts(result);
+
+}
+
+
+
+/* =====================================================
+   TAMBAH PRODUK KE CART
+===================================================== */
+
+function addToCart(id) {
+
+    const product =
+        products.find(
+            p => p.id === id
+        );
+
+
+    const existing =
+        cart.find(
+            item => item.id === id
+        );
+
+
+    if (existing) {
+
+        if (
+            existing.quantity <
+            product.stok
+        ) {
+
+            existing.quantity++;
+
+        } else {
+
+            alert(
+                "Jumlah pesanan sudah mencapai stok tersedia."
+            );
+
+            return;
+
+        }
+
+    } else {
+
+        cart.push({
+
+            id: id,
+            quantity: 1
+
+        });
+
+    }
+
+
+    updateCart();
+
+
+    // Buka keranjang setelah produk ditambahkan
+    openCart();
+
+}
+
+
+
+/* =====================================================
+   UPDATE JUMLAH CART
+===================================================== */
+
+function updateCart() {
+
+    let totalItems = 0;
+
+
+    cart.forEach(item => {
+
+        totalItems +=
+            item.quantity;
+
+    });
+
+
+    document.getElementById("cartCount")
+        .textContent = totalItems;
+
+}
+
+
+
+/* =====================================================
+   BUKA CART
+===================================================== */
+
+function openCart() {
+
+    document.getElementById("cartModal")
+        .style.display = "block";
+
+
+    renderCart();
+
+}
+
+
+
+/* =====================================================
+   TUTUP CART
+===================================================== */
+
+function closeCart() {
+
+    document.getElementById("cartModal")
+        .style.display = "none";
+
+}
+
+
+
+/* =====================================================
+   TAMPILKAN CART
+===================================================== */
+
+function renderCart() {
+
+    const cartItems =
+        document.getElementById("cartItems");
+
+
+    const totalPrice =
+        document.getElementById("totalPrice");
+
+
+    cartItems.innerHTML = "";
+
+
+    if (cart.length === 0) {
+
+        cartItems.innerHTML = `
+
+            <div class="empty">
+                🛒 Keranjang masih kosong.
+            </div>
+
+        `;
+
+
+        totalPrice.textContent =
+            "Rp0";
+
+
+        return;
+
+    }
+
+
+    let total = 0;
+
+
+    cart.forEach(item => {
+
+        const product =
+            products.find(
+                p => p.id === item.id
+            );
+
+
+        const subtotal =
+            product.harga *
+            item.quantity;
+
+
+        total += subtotal;
+
+
+        const div =
+            document.createElement("div");
+
+
+        div.className =
+            "cart-item";
+
+
+        div.innerHTML = `
+
+            <div>
+
+                <h4>
+                    ${product.nama}
+                </h4>
+
+                <small>
+                    ${rupiah(product.harga)}
+                    ×
+                    ${item.quantity}
+                </small>
+
+            </div>
+
+
+            <div class="quantity">
+
+                <button
+                    onclick="
+                        changeQuantity(
+                            ${product.id},
+                            -1
+                        )
+                    ">
+                    -
+                </button>
+
+
+                <span>
+                    ${item.quantity}
+                </span>
+
+
+                <button
+                    onclick="
+                        changeQuantity(
+                            ${product.id},
+                            1
+                        )
+                    ">
+                    +
+                </button>
+
+            </div>
+
+        `;
+
+
+        cartItems.appendChild(div);
+
+    });
+
+
+    totalPrice.textContent =
+        rupiah(total);
+
+}
+
+
+
+/* =====================================================
+   UBAH JUMLAH PRODUK
+===================================================== */
+
+function changeQuantity(id, change) {
+
+    const item =
+        cart.find(
+            item => item.id === id
+        );
+
+
+    const product =
+        products.find(
+            p => p.id === id
+        );
+
+
+    if (!item) {
+        return;
+    }
+
+
+    item.quantity += change;
+
+
+    if (item.quantity <= 0) {
+
+        cart =
+            cart.filter(
+                item => item.id !== id
+            );
+
+    }
+
+
+    if (
+        item &&
+        item.quantity > product.stok
+    ) {
+
+        item.quantity =
+            product.stok;
+
+
+        alert(
+            "Jumlah melebihi stok tersedia."
+        );
+
+    }
+
+
+    updateCart();
+
+    renderCart();
+
+}
+
+
+
+/* =====================================================
+   CHECKOUT
+===================================================== */
+
+function checkout() {
+
+    if (cart.length === 0) {
+
+        alert(
+            "Keranjang masih kosong."
+        );
+
+        return;
+
+    }
+
+
+    let message =
+        "Halo Sari Sara, saya ingin memesan:%0A%0A";
+
+
+    let total = 0;
+
+
+    cart.forEach(item => {
+
+        const product =
+            products.find(
+                p => p.id === item.id
+            );
+
+
+        const subtotal =
+            product.harga *
+            item.quantity;
+
+
+        total += subtotal;
+
+
+        message +=
+            `${product.nama} x ${item.quantity} = ${rupiah(subtotal)}%0A`;
+
+    });
+
+
+    message +=
+        `%0ATotal: ${rupiah(total)}%0A%0A`;
+
+
+    message +=
+        "Terima kasih.";
+
+
+    /*
+        Membuka WhatsApp Admin
+    */
+
+    window.open(
+
+        `https://wa.me/${WA_ADMIN}?text=${message}`,
+
+        "_blank"
+
+    );
+
+}
+
+
+
+/* =====================================================
+   KLIK DI LUAR MODAL
+===================================================== */
+
+window.onclick =
+    function(event) {
+
+        const modal =
+            document.getElementById(
+                "cartModal"
+            );
+
+
+        if (
+            event.target === modal
+        ) {
+
+            closeCart();
+
+        }
+
+    };
+
+
+
+/* =====================================================
+   JALANKAN WEBSITE
+===================================================== */
+
+displayProducts(products);
+
+updateCart();
+
+
+</script>
+
+
+</body>
+</html>
